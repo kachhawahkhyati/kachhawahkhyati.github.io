@@ -136,7 +136,18 @@
   .edu-dot{width:6px; height:6px; border-radius:50%; background:var(--line); cursor:pointer; transition:background .2s;}
   .edu-dot.active{background:var(--accent);}
 
-  #community p{color:var(--muted); font-size:0.94rem;}
+  /* Updated Community Section Styles */
+  #community p{color:var(--muted); font-size:0.94rem; margin-bottom:18px;}
+  .comm-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media(max-width:600px){.comm-grid{grid-template-columns:1fr;}}
+  .comm-card{border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#FFFFFF; transition:border-color .2s;}
+  .comm-card:hover{border-color:var(--accent);}
+  .comm-img-wrap{aspect-ratio:4/3; overflow:hidden; background:#FAFAF8; border-bottom:1px solid var(--line);}
+  .comm-img-wrap img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease;}
+  .comm-card:hover .comm-img-wrap img{transform:scale(1.03);}
+  .comm-caption{padding:10px 12px;}
+  .comm-event{font-weight:600; font-size:0.86rem; color:var(--ink); line-height:1.35;}
+  .comm-loc{font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted2); margin-top:3px;}
 
   .cert-row{display:flex; justify-content:space-between; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line); font-size:0.92rem; flex-wrap:wrap; gap:6px;}
   .cert-row:last-child{border-bottom:none;}
@@ -429,7 +440,39 @@
 <section id="community">
   <div class="container">
     <h2>Community</h2>
-    <p>Active in tech community &mdash; Java Meetup Group, Rewriting the Code, Outgeek Women in Tech, and TS Club.</p>
+    <p>Active in the tech community &mdash; Outgeek Women in Tech, Boston AI Music Meetup, PayTech Women at Discover, Java Meetup Group, and Rewriting the Code.</p>
+    
+    <div class="comm-grid">
+      <div class="comm-card">
+        <div class="comm-img-wrap">
+          <img src="https://kachhawahkhyati.github.io/OutGeek Women.jpg" alt="Outgeek Women in Tech event" loading="lazy" />
+        </div>
+        <div class="comm-caption">
+          <div class="comm-event">Outgeek Women in Tech</div>
+          <div class="comm-loc">Community Meetup</div>
+        </div>
+      </div>
+
+      <div class="comm-card">
+        <div class="comm-img-wrap">
+          <img src="https://kachhawahkhyati.github.io/Boston Multi-media Lab.jpg" alt="Boston AI Music Meetup" loading="lazy" />
+        </div>
+        <div class="comm-caption">
+          <div class="comm-event">Boston AI Music Meetup</div>
+          <div class="comm-loc">Boston, MA</div>
+        </div>
+      </div>
+
+      <div class="comm-card">
+        <div class="comm-img-wrap">
+          <img src="images/paytech-women-discover.jpg" alt="PayTech Women at Discover" loading="lazy" />
+        </div>
+        <div class="comm-caption">
+          <div class="comm-event">PayTech Women</div>
+          <div class="comm-loc">Discover Financial Services</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
