@@ -136,11 +136,11 @@
   .edu-dot{width:6px; height:6px; border-radius:50%; background:var(--line); cursor:pointer; transition:background .2s;}
   .edu-dot.active{background:var(--accent);}
 
-  /* Updated Community Section Styles */
+  /* Community Section & Lightbox Styles */
   #community p{color:var(--muted); font-size:0.94rem; margin-bottom:18px;}
   .comm-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
   @media(max-width:600px){.comm-grid{grid-template-columns:1fr;}}
-  .comm-card{border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#FFFFFF; transition:border-color .2s;}
+  .comm-card{border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#FFFFFF; transition:border-color .2s; cursor:zoom-in;}
   .comm-card:hover{border-color:var(--accent);}
   .comm-img-wrap{aspect-ratio:4/3; overflow:hidden; background:#FAFAF8; border-bottom:1px solid var(--line);}
   .comm-img-wrap img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease;}
@@ -148,6 +148,17 @@
   .comm-caption{padding:10px 12px;}
   .comm-event{font-weight:600; font-size:0.86rem; color:var(--ink); line-height:1.35;}
   .comm-loc{font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted2); margin-top:3px;}
+
+  .lightbox{position:fixed; inset:0; background:rgba(255,255,255,0.96); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:24px; z-index:1000; opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s ease;}
+  .lightbox.open{opacity:1; visibility:visible;}
+  .lightbox-inner{position:relative; max-width:860px; width:100%; background:#FFFFFF; border:1px solid var(--line); border-radius:6px; padding:16px; box-shadow:0 12px 36px rgba(0,0,0,0.08); transform:scale(0.97); transition:transform .25s ease;}
+  .lightbox.open .lightbox-inner{transform:scale(1);}
+  .lightbox-close{position:absolute; top:12px; right:12px; background:#FFFFFF; border:1px solid var(--line); border-radius:50%; width:32px; height:32px; font-family:'JetBrains Mono',monospace; font-size:1.1rem; line-height:1; color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:border-color .2s, color .2s; z-index:2;}
+  .lightbox-close:hover{border-color:var(--accent); color:var(--accent);}
+  .lightbox-img{width:100%; max-height:74vh; object-fit:contain; display:block; border-radius:4px; background:#FAFAF8;}
+  .lightbox-meta{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line);}
+  .lightbox-title{font-weight:600; font-size:0.95rem; color:var(--ink);}
+  .lightbox-loc{font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted2);}
 
   .cert-row{display:flex; justify-content:space-between; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line); font-size:0.92rem; flex-wrap:wrap; gap:6px;}
   .cert-row:last-child{border-bottom:none;}
@@ -161,7 +172,7 @@
 
   .fade{opacity:0; transform:translateY(10px); transition:opacity .5s, transform .5s;}
   .fade.visible{opacity:1; transform:translateY(0);}
-  @media(prefers-reduced-motion:reduce){.fade,.cursor,.flow-path,.flow-node-el{transition:none; animation:none; opacity:1; stroke-dashoffset:0; transform:none;}}
+  @media(prefers-reduced-motion:reduce){.fade,.cursor,.flow-path,.flow-node-el,.lightbox,.lightbox-inner{transition:none; animation:none; opacity:1; stroke-dashoffset:0; transform:none;}}
 </style>
 </head>
 <body>
@@ -443,7 +454,7 @@
     <p>Active in the tech community &mdash; Outgeek Women in Tech, Boston AI Music Meetup, PayTech Women at Discover, Java Meetup Group, and Rewriting the Code.</p>
     
     <div class="comm-grid">
-      <div class="comm-card">
+      <div class="comm-card" onclick="openLightbox(this)">
         <div class="comm-img-wrap">
           <img src="https://kachhawahkhyati.github.io/OutGeek Women.jpg" alt="Outgeek Women in Tech event" loading="lazy" />
         </div>
@@ -453,7 +464,7 @@
         </div>
       </div>
 
-      <div class="comm-card">
+      <div class="comm-card" onclick="openLightbox(this)">
         <div class="comm-img-wrap">
           <img src="https://kachhawahkhyati.github.io/Boston Multi-media Lab.jpg" alt="Boston AI Music Meetup" loading="lazy" />
         </div>
@@ -463,7 +474,7 @@
         </div>
       </div>
 
-      <div class="comm-card">
+      <div class="comm-card" onclick="openLightbox(this)">
         <div class="comm-img-wrap">
           <img src="images/paytech-women-discover.jpg" alt="PayTech Women at Discover" loading="lazy" />
         </div>
@@ -494,6 +505,18 @@
     <div><a href="https://www.linkedin.com/in/khyatikachhawah" target="_blank">LinkedIn</a> &middot; <a href="https://github.com/KachhawahKhyati" target="_blank">GitHub</a></div>
   </div>
 </footer>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Event photo preview">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close preview">&times;</button>
+    <img class="lightbox-img" id="lb-img" src="" alt="" />
+    <div class="lightbox-meta">
+      <span class="lightbox-title" id="lb-title"></span>
+      <span class="lightbox-loc" id="lb-loc"></span>
+    </div>
+  </div>
+</div>
 
 <script>
 const roles = ['AI Software Engineer','AI Agent Builder','Backend Developer','Product-Minded Engineer'];
@@ -555,6 +578,33 @@ function eduMove(dir){
 let eduAuto = setInterval(()=>eduMove(1), 5000);
 document.querySelector('.edu-carousel').addEventListener('mouseenter', ()=>clearInterval(eduAuto));
 document.querySelector('.edu-carousel').addEventListener('mouseleave', ()=>{ eduAuto = setInterval(()=>eduMove(1), 5000); });
+
+// Lightbox logic
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbTitle = document.getElementById('lb-title');
+const lbLoc = document.getElementById('lb-loc');
+
+function openLightbox(card){
+  const img = card.querySelector('img');
+  lbImg.src = img.src;
+  lbImg.alt = img.alt;
+  lbTitle.textContent = card.querySelector('.comm-event').textContent;
+  lbLoc.textContent = card.querySelector('.comm-loc').textContent;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && lightbox.classList.contains('open')){
+    closeLightbox();
+  }
+});
 </script>
 </body>
 </html>
